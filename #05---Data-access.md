@@ -2,29 +2,62 @@ Data access in ASP.NET Core API involves storing and retrieving data from a data
 
 Entity Framework Core is a popular object-relational mapping (ORM) framework that provides a high-level way to interact with a database. It allows you to define a data model as a set of C# classes (known as entities) that map to database tables, and provides a set of APIs for querying and modifying the data in the database.
 
-Here's an example of using Entity Framework Core to access a database in ASP.NET Core API:
+Here's an example of using Entity Framework Core to access a database in ASP.NET Core API.
 
+Run these commands in the project:
+* ``dotnet add package Microsoft.EntityFrameworkCore``
+* ``dotnet add package Microsoft.EntityFrameworkCore.Sqlite``
+* ``dotnet add package Microsoft.EntityFrameworkCore.Sqlite.Design``
+* ``dotnet add package Microsoft.EntityFrameworkCore.Tools``
+* ``dotnet tool install --global dotnet-ef``
+
+### Book.cs
 ```
-using Microsoft.EntityFrameworkCore;
-
 public class Book
 {
     public Guid Id { get; set; }
     public string Title { get; set; }
     public string Author { get; set; }
     public int Year { get; set; }
+
+    public static Book GetNewBook()
+    {
+        return new Book()
+        {
+            Title = "new book",
+            Author = "fuleinow",
+            Year = 1990
+        };
+    }
 }
+```
+### BooksContext.cs
+```
+
+using Microsoft.EntityFrameworkCore;
 
 public class BooksContext : DbContext
 {
     public DbSet<Book> Books { get; set; }
 
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    public BooksContext(DbContextOptions<BooksContext> options) : base(options)
     {
-        optionsBuilder.UseSqlServer(@"Server=localhost,1433;Initial Catalog=booksApi;User ID=sa;Password=root@123; TrustServerCertificate=True");
+    }
+
+    protected override void OnModelCreating(ModelBuilder builder)
+    {
+        builder.Entity<Book>().HasKey(m => m.Id);
+        base.OnModelCreating(builder);
     }
 }
+```
 
+### BooksController.cs
+```
+using Microsoft.AspNetCore.Mvc;
+
+[ApiController]
+[Route("api/[controller]")]
 public class BooksController : ControllerBase
 {
     private readonly BooksContext _context;
@@ -57,4 +90,13 @@ Let's break down this code:
 
 * The GetBooks method is an action method that retrieves all the books from the database using the Books property of the BooksContext class. It returns an OkObjectResult containing the list of books.
 
-To use Entity Framework Core in your ASP.NET Core API project, you'll need to add the appropriate NuGet packages, create a DbContext subclass to represent your database, define your entity classes, and configure your database connection string. Once you've done this, you can use LINQ queries and other Entity Framework Core APIs to interact with your database in your controllers.
+If you run your API and try to get the books on Swagger, You'll see many errors in return. It's because we setup our app to use the EntityFramework but didn't create the database schema. Lest's do this:
+
+Run:
+
+* ``dotnet ef migrations add FirstMigration`` - to support migrations to create the initial tables schema based on our models (A Migrations folder will appear on the root directory of your app);
+
+![image](https://user-images.githubusercontent.com/18727384/231003101-e025e7a6-e333-484d-ad5f-f56fd2f4775b.png)
+
+* ``dotnet ef database update`` - to apply our migrations on the database (create the tables and initial data if configured).
+In the case of SQLite database the file ``Books.db`` will appear on the root folder of the project.
