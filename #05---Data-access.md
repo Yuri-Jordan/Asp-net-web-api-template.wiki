@@ -21,7 +21,7 @@ public class BooksContext : DbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
-        optionsBuilder.UseSqlServer(@"Server=localhost,1433;Initial Catalog=rentCarsApi;User ID=sa;Password=root@123; TrustServerCertificate=True");
+        optionsBuilder.UseSqlServer(@"Server=localhost,1433;Initial Catalog=booksApi;User ID=sa;Password=root@123; TrustServerCertificate=True");
     }
 }
 
