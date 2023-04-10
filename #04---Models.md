@@ -2,6 +2,7 @@ In ASP.NET Core API, models are used to represent the data that is exchanged bet
 
 Here's an example of a simple model that represents a book:
 
+### Book.cs
 ``` csharp
 public class Book
 {
@@ -31,7 +32,7 @@ Let's break down this code:
 
 Now, change the BooksController class to instantiate a new Book intead of the hard coded strings:
 
-```
+``` csharp
     private static readonly List<Book> _books = new List<Book>
     {
         Book.GetNewBook()
