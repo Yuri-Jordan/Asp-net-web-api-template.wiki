@@ -3,7 +3,6 @@ In ASP.NET Core API, controllers are used to define the endpoints that clients c
 Here's an example of a simple controller that returns a list of books:
 
 ```
-using System.Collections.Generic;
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
@@ -33,5 +32,6 @@ Let's break down this code:
 
 * The private static readonly List<string> _books field is a static list of books that is used by the GetBooks method to return the list of books.
 
+Now you new controller is visible by ``{{localhost}}/api/books`` url.
 
 (Good practice!) Controllers should only be responsible for handling requests, model validation, and returning responses to the frontend or some HTTP client. Keeping business logic away from controllers is a good way to keep them lightweight, and our code more readable and maintainable.
