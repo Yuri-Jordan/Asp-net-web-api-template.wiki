@@ -7,7 +7,7 @@
 4. Create a new ASP.NET Core API project: You can create a new ASP.NET Core API project using the dotnet command-line tool or through Visual Studio Code. To create a new project using the dotnet tool, open a command prompt or terminal window and run the following command:
 `dotnet new webapi -n MyApi
 `
-This will create a new ASP.NET Core API project named "MyApi".
+This will create a new ASP.NET Core API project named "BooksApi".
 
 5. Open the project in an IDE: If you're using Visual Studio Code, you can open the project by selecting "File" > "Open Folder" and selecting the project folder. If you're using another IDE, you can open the project by selecting "Open" or "Import" and navigating to the project folder.
 
