@@ -2,9 +2,11 @@ Middleware is a key feature of ASP.NET Core API that allows you to add functiona
 
 In ASP.NET Core API, middleware is added to the request pipeline using the Use extension method on the IApplicationBuilder interface. Middleware can perform a wide range of tasks, such as logging, authentication, authorization, routing, and more.
 
+# Code
 Here's an example of how you can use middleware to log incoming requests:
 
-```
+### LoggingMiddleware.cs
+``` csharp
 public class LoggingMiddleware
 {
     private readonly ILogger<LoggingMiddleware> _logger;
@@ -22,12 +24,11 @@ public class LoggingMiddleware
         await _next(context);
     }
 }
-
-public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
-{
-    app.UseMiddleware<LoggingMiddleware>();
-    // ...
-}
+```
+### Program.cs
+``` csharp
+// Configure the HTTP request pipeline.
+app.UseMiddleware<LoggingMiddleware>();
 ```
 Let's break down this code:
 
