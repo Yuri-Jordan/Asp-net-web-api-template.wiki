@@ -2,7 +2,7 @@ In ASP.NET Core API, controllers are used to define the endpoints that clients c
 
 Here's an example of a simple controller that returns a list of books:
 
-```
+``` csharp
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
