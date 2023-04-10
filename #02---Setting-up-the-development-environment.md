@@ -5,7 +5,7 @@
 3. Install C# extension for Visual Studio Code: If you're using Visual Studio Code, you'll need to install the C# extension to support C# development. To install the extension, open Visual Studio Code, go to the Extensions view, and search for "C#".
 
 4. Create a new ASP.NET Core API project: You can create a new ASP.NET Core API project using the dotnet command-line tool or through Visual Studio Code. To create a new project using the dotnet tool, open a command prompt or terminal window and run the following command:
-`dotnet new webapi -n MyApi
+`dotnet new webapi -n BooksApi
 `
 This will create a new ASP.NET Core API project named "BooksApi".
 
