@@ -14,7 +14,7 @@ Run these commands in the project:
 
 # Code
 ### Book.cs
-```
+``` csharp
 public class Book
 {
     public Guid Id { get; set; }
@@ -34,7 +34,7 @@ public class Book
 }
 ```
 ### BooksContext.cs
-```
+``` csharp
 
 using Microsoft.EntityFrameworkCore;
 
@@ -55,7 +55,7 @@ public class BooksContext : DbContext
 ```
 
 ### BooksController.cs
-```
+``` csharp
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
