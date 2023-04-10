@@ -14,6 +14,6 @@ This will create a new ASP.NET Core API project named "BooksApi".
 6. Run the project: You can run the ASP.NET Core API project by navigating to the project folder in a command prompt or terminal window and running the following command:
 `dotnet run
 `
-This will build and run the API, which you can then access by navigating to http://localhost:5009/weatherforecast in your web browser.
+This will build and run the API, which you can then access by navigating to ``{{the url's port is generated randomly by Asp Net in: launchSettings.json/profiles/applicationUrl}}/weatherforecast`` in your web browser.
 
 Congratulations, you have now set up your development environment for ASP.NET Core API! You can now start building your API by adding controllers, models, and middleware.
