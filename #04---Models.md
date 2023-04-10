@@ -2,7 +2,7 @@ In ASP.NET Core API, models are used to represent the data that is exchanged bet
 
 Here's an example of a simple model that represents a book:
 
-```
+``` csharp
 public class Book
 {
     public string Title { get; set; }
