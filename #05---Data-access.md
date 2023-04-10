@@ -4,6 +4,7 @@ Entity Framework Core is a popular object-relational mapping (ORM) framework tha
 
 Here's an example of using Entity Framework Core to access a database in ASP.NET Core API.
 
+# Dependencies
 Run these commands in the project:
 * ``dotnet add package Microsoft.EntityFrameworkCore``
 * ``dotnet add package Microsoft.EntityFrameworkCore.Sqlite``
@@ -11,6 +12,7 @@ Run these commands in the project:
 * ``dotnet add package Microsoft.EntityFrameworkCore.Tools``
 * ``dotnet tool install --global dotnet-ef``
 
+# Code
 ### Book.cs
 ```
 public class Book
@@ -90,6 +92,7 @@ Let's break down this code:
 
 * The GetBooks method is an action method that retrieves all the books from the database using the Books property of the BooksContext class. It returns an OkObjectResult containing the list of books.
 
+# Creating the database
 If you run your API and try to get the books on Swagger, You'll see many errors in return. It's because we setup our app to use the EntityFramework but didn't create the database schema. Lest's do this:
 
 Run:
