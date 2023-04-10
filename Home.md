@@ -1,1 +1,1 @@
-The source code is here (https://github.com/Yuri-Jordan/asp-net-core-api-getting-started).
+The source code is [here](https://github.com/Yuri-Jordan/asp-net-core-api-getting-started).
