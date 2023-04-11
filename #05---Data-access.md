@@ -33,16 +33,15 @@ public class Book
     }
 }
 ```
-### BooksContext.cs
+### RepositoryContext.cs
 ``` csharp
-
 using Microsoft.EntityFrameworkCore;
 
-public class BooksContext : DbContext
+public class RepositoryContext : DbContext
 {
     public DbSet<Book> Books { get; set; }
 
-    public BooksContext(DbContextOptions<BooksContext> options) : base(options)
+    public RepositoryContext(DbContextOptions<RepositoryContext> options) : base(options)
     {
     }
 
@@ -62,9 +61,9 @@ using Microsoft.AspNetCore.Mvc;
 [Route("api/[controller]")]
 public class BooksController : ControllerBase
 {
-    private readonly BooksContext _context;
+    private readonly RepositoryContext _context;
 
-    public BooksController(BooksContext context)
+    public BooksController(RepositoryContext context)
     {
         _context = context;
     }
@@ -82,15 +81,15 @@ Let's break down this code:
 
 * The Book class is defined with four properties: Id, Title, Author, and Year. This class represents a book entity in the database.
 
-* The BooksContext class is derived from the DbContext class, which is provided by Entity Framework Core. This class represents a database context that can be used to query and modify the data in the database.
+* The RepositoryContext class is derived from the DbContext class, which is provided by Entity Framework Core. This class represents a database context that can be used to query and modify the data in the database.
 
-* The BooksContext class defines a DbSet<Book> property that represents the set of books in the database.
+* The RepositoryContext class defines a DbSet<Book> property that represents the set of books in the database.
 
-* The BooksContext class overrides the OnConfiguring method to configure the database connection string. In this example, the database is a local SQL Server Express database called "Books".
+* The RepositoryContext class overrides the OnConfiguring method to configure the database connection string. In this example, the database is a local SQLite database called "Books.db".
 
-* The BooksController class is defined with a constructor that takes a BooksContext parameter. This constructor is used by ASP.NET Core's dependency injection system to provide an instance of the BooksContext class to the controller.
+* The BooksController class is defined with a constructor that takes a RepositoryContext parameter. This constructor is used by ASP.NET Core's dependency injection system to provide an instance of the BooksContext class to the controller.
 
-* The GetBooks method is an action method that retrieves all the books from the database using the Books property of the BooksContext class. It returns an OkObjectResult containing the list of books.
+* The GetBooks method is an action method that retrieves all the books from the database using the Books property of the RepositoryContext class. It returns an OkObjectResult containing the list of books.
 
 # Creating the database
 If you run your API and try to get the books on Swagger, You'll see many errors in return. It's because we setup our app to use the EntityFramework but didn't create the database schema. Lest's do this:
