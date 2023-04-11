@@ -11,3 +11,9 @@
 6. Write unit tests: Unit tests are an essential part of any software development process, as they help you verify that your code is functioning as expected and catch bugs early in the development cycle. ASP.NET Core provides several testing frameworks that you can use to write unit tests for your API, such as xUnit, NUnit, and MSTest.
 
 7. Use versioning: Versioning is an important practice for APIs that are likely to evolve over time, as it allows clients to specify which version of the API they are using and helps ensure backwards compatibility. ASP.NET Core provides several versioning mechanisms that you can use to manage API versions, such as URL-based versioning, query string-based versioning, and header-based versioning.
+
+It's all folks!
+
+This tutorial told you how to create a basic API structure in ASP .NET Core. To enchance you knowledge you could learn by "Standing on the shoulders of giants" like: [CodeMaze](https://code-maze.com/net-core-series/) and [Asp .Net Web Api Documentation](https://learn.microsoft.com/en-us/aspnet/web-api/). 
+
+### Thank you!
