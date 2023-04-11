@@ -66,9 +66,3 @@ public class BooksController : ControllerBase
 }
 
 ```
-
-It's all folks!
-
-This tutorial told you how to create a basic API structure in ASP .NET Core. To enchance you knowledge you could learn by "Standing on the shoulders of giants" like: [CodeMaze](https://code-maze.com/net-core-series/) and [Asp .Net Web Api Documentation](https://learn.microsoft.com/en-us/aspnet/web-api/). 
-
-### Thank you!
