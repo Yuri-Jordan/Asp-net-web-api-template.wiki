@@ -8,10 +8,10 @@ Let's create a repository class to manage our data:
 public interface IBookRepository
 {
     IEnumerable<Book> GetAll();
-    Book GetById(int id);
+    Book GetById(Guid id);
     void Add(Book item);
     void Update(Book item);
-    void Delete(int id);
+    void Delete(Guid id);
 }
 ```
 
@@ -19,42 +19,54 @@ public interface IBookRepository
 ``` csharp
 public class BookRepository : IBookRepository
 {
-    private readonly List<Book> _books = new List<Book>();
+    private readonly BooksContext _context;
+
+    public BookRepository(BooksContext context)
+    {
+        _context = context;
+    }
 
     public IEnumerable<Book> GetAll()
     {
-        return _books;
+        return _context.Books;
     }
 
-    public Book GetById(int id)
+    public Book GetById(Guid id)
     {
-        return _books.FirstOrDefault(x => x.Id == id);
+        return _context.Books.FirstOrDefault(x => x.Id == id);
     }
 
     public void Add(Book item)
     {
-        item.Id = _books.Count + 1;
-        _books.Add(item);
+        _context.Books.Add(item);
+        Save();
     }
 
     public void Update(Book item)
     {
-        var existingItem = _books.FirstOrDefault(x => x.Id == item.Id);
+        var existingItem = _context.Books.FirstOrDefault(x => x.Id == item.Id);
         if (existingItem != null)
         {
             existingItem.Title = item.Title;
             existingItem.Author = item.Author;
-            existingItem.Publisher = item.Publisher;
+            existingItem.Year = item.Year;
         }
+        Save();
     }
 
-    public void Delete(int id)
+    public void Delete(Guid id)
     {
-        var itemToRemove = _books.FirstOrDefault(x => x.Id == id);
+        var itemToRemove = _context.Books.FirstOrDefault(x => x.Id == id);
         if (itemToRemove != null)
         {
-            _books.Remove(itemToRemove);
+            _context.Books.Remove(itemToRemove);
         }
+        Save();
+    }
+
+    private void Save()
+    {
+        _context.SaveChanges();
     }
 }
 ```
