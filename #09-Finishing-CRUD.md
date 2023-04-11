@@ -3,6 +3,8 @@
 # Code
 ### BooksController.cs
 ``` csharp
+using Microsoft.AspNetCore.Mvc;
+
 [ApiController]
 [Route("api/[controller]")]
 public class BooksController : ControllerBase
@@ -22,7 +24,7 @@ public class BooksController : ControllerBase
     }
 
     [HttpGet("{id}")]
-    public IActionResult GetById(int id)
+    public IActionResult GetById(Guid id)
     {
         var book = _bookRepository.GetById(id);
         if (book == null)
@@ -40,7 +42,7 @@ public class BooksController : ControllerBase
     }
 
     [HttpPut("{id}")]
-    public IActionResult Update(int id, Book book)
+    public IActionResult Update(Guid id, Book book)
     {
         var existingBook = _bookRepository.GetById(id);
         if (existingBook == null)
@@ -53,7 +55,7 @@ public class BooksController : ControllerBase
     }
 
     [HttpDelete("{id}")]
-    public IActionResult Delete(int id)
+    public IActionResult Delete(Guid id)
     {
         var existingBook = _bookRepository.GetById(id);
         if (existingBook == null)
@@ -64,5 +66,4 @@ public class BooksController : ControllerBase
         return NoContent();
     }
 }
-
 ```
